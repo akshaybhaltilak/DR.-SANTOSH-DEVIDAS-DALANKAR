@@ -205,7 +205,7 @@ IGMC, GMC Nagpur & SNC Chitrakoot`
             </div>
           </div>
           <div className="md:w-1/2 flex justify-center">
-            <div className="relative w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden border-4 border-white shadow-2xl transform hover:scale-105 transition duration-500">
+            <div className="relative w-80 h-80 sm:w-96 sm:h-96 md:w-[32rem] md:h-[32rem] rounded-full overflow-hidden border-4 border-white shadow-2xl transform hover:scale-105 transition duration-500">
               <img
                 src="https://res.cloudinary.com/dvfa1ub9w/image/upload/v1756911511/WhatsApp_Image_2025-09-03_at_18.53.22_fkdcp9.jpg"
                 alt={candidate.name}
@@ -415,21 +415,15 @@ IGMC, GMC Nagpur & SNC Chitrakoot`
               {candidate.gallery.map((img, index) => (
                 <div
                   key={index}
-                  className="rounded-lg overflow-hidden shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer group"
+                  className="aspect-w-1 aspect-h-1 rounded-lg overflow-hidden shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer group bg-gray-100"
                   onClick={() => openModal(img)}
                 >
-                  <div className="relative overflow-hidden">
-                    <img
-                      src={img}
-                      alt={`Campaign event ${index + 1}`}
-                      className="w-full h-56 object-cover transform group-hover:scale-110 transition duration-500"
-                    />
-                    <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition duration-300 flex items-center justify-center">
-                      <svg className="w-12 h-12 text-white opacity-0 group-hover:opacity-100 transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3-3H7" />
-                      </svg>
-                    </div>
-                  </div>
+                  <img
+                    src={img}
+                    alt={`Campaign event ${index + 1}`}
+                    className="w-full h-full object-cover object-center transition duration-500 group-hover:scale-110"
+                    loading="lazy"
+                  />
                 </div>
               ))}
             </div>
