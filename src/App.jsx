@@ -1,8 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const ElectionCampaign = () => {
   const [activeTab, setActiveTab] = useState('about');
   const [selectedImage, setSelectedImage] = useState(null);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // Detect scroll for header styling
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const candidate = {
     name: "DR. SANTOSH DEVIDAS DALANKAR",
@@ -10,19 +21,49 @@ const ElectionCampaign = () => {
     slogan: "Fostering Collaboration & Unity with Effective Leadership",
     about: "Dr. Santosh Dalankar has been a valuable asset to our Akola society, consistently demonstrating exceptional leadership, dedication and commitment to our shared goals. His tireless efforts have significantly contributed to the growth and development of Akola as well as Vidarbha Ophthalmic Society.",
     qualifications: [
-      "M.S., FLVPEI (Paed. Ophth)",
-      "Director: Dalankar Netralaya – Phaco Surgery & Child Eye Care Centre",
-      "Medical Director: Dalankar Netralaya, Akola Vidarbha Maharashtra",
-      "Life Member of: MOS, VOS, AIOS, DOS, MPSOS, AAO & IMA"
+      // Main degrees
+      "MBBS IGMC Nagpur",
+      "MS Ophthalmology GMC Nagpur",
+      "FLVPEI Paed. Ophth Hyderabad",
+
+      // Life Memberships
+      `LIFE MEMBER OF
+MOS, VOS, AIOS, DOS, MPSOS, AAO & IMA`,
+
+      // Consultant roles
+      `CONSULTANT
+Cataract & Refractive SNC Chitrakoot
+Mahatme Eye Hospital Nagpur
+Dalankar Netralaya Akola`,
+
+      // Fellowships
+      `FELLOWSHIPS
+Paed. Ophth LVPEI Hyderabad
+Phaco Surgery Mahatme Eye Hospital Nagpur
+Medical Retina Shroff Eye Hospital New Delhi`,
+
+      // NGO work
+      `Worked with NGO’s
+ORBIS International
+NAB, Sadguru Sevasangh Trust, SEVA Foundation`,
+
+      // Alumni
+      `ALUMNI to
+IGMC, GMC Nagpur & SNC Chitrakoot`
     ],
     leadership: [
-      "Treasurer: Vidarbha Ophthalmic Society 25–26",
-      "Zonal Member: Maharashtra Ophthalmological Society 23–24",
-      "Executive Member: Vidarbha Ophthalmic Society 21–22",
-      "Past President: Akola Academy of Ophthalmology 19–21",
-      "Organising Chairman: Annual Voscon JALSA 24"
+      "TREASURER: Vidarbha Ophthalmic Society 25–26",
+      "ZONAL MEMBER: Maharashtra Ophthalmological Society 23–24",
+      "EXECUTIVE MEMBER: Vidarbha Ophthalmic Society 21–22",
+      "PAST PRESIDENT: Akola Academy of Ophthalmology 19–21",
+      "ORGANISING CHAIRMAN: Annual Voscon JALSA 24",
+      "MEDICAL DIRECTOR: Dalankar Netralaya Akola Vidharbha Maharashtra"
     ],
     experience: [
+      "Lecturer GMC Nagpur 2000-2002",
+      "Consultant Mahatme Eye Hospital Nagpur 2001-2003",
+      "HOD Cataract, Paediatric and Refractive SNC Chitrakoot 2003-2006",
+      "Medical Director Dalankar Netralaya Akola 2006-2025",
       "Consultant: Cataract & Refractive SNC Chitrakoot, Mahatma Eye Hospital Nagpur, Dalankar Netralaya Akola",
       "Fellowships: Paed. Ophth LVPEI Hyderabad, Phaco Surgery Mahatma Eye Hospital Nagpur, Medical Retina Shroff Eye Hospital New Delhi",
       "Worked with NGOs: ORBIS International, NAB, Sadguru Sevasangh Trust, SEVA Foundation",
@@ -40,7 +81,6 @@ const ElectionCampaign = () => {
       { name: "Maharashtra Ophthalmological Society", logo: "🩺" }
     ],
     gallery: [
-      
       "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1756908038/WhatsApp_Image_2025-09-03_at_18.48.06_rvh3el.jpg",
       "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1756908038/WhatsApp_Image_2025-09-03_at_18.37.14_1_vjklkg.jpg",
       "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1756908039/WhatsApp_Image_2025-09-03_at_18.37.13_tpwvju.jpg",
@@ -55,10 +95,12 @@ const ElectionCampaign = () => {
 
   const openModal = (image) => {
     setSelectedImage(image);
+    document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
   };
 
   const closeModal = () => {
     setSelectedImage(null);
+    document.body.style.overflow = 'auto'; // Re-enable scrolling
   };
 
   const handleShareSupport = () => {
@@ -68,99 +110,192 @@ const ElectionCampaign = () => {
     window.open(`https://wa.me/?text=${message}`, '_blank');
   };
 
+  const handleVotePledge = () => {
+    alert("Thank you for pledging your vote! We appreciate your support.");
+  };
+
+  const handleContactTeam = () => {
+    window.location.href = `mailto:${candidate.contact.email}`;
+  };
+
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="bg-white shadow-md sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
-          <div className="flex items-center mb-4 md:mb-0">
-            <h1 className="text-xl md:text-2xl font-bold text-orange-500">{candidate.name}</h1>
-          </div>
-          <nav className="flex flex-wrap justify-center gap-1 md:gap-2">
+      <header className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white shadow-md py-2' : 'bg-transparent py-4'}`}>
+        <div className="container mx-auto px-4 flex justify-between items-center">
+          <h1 className={`text-xl md:text-2xl font-bold transition-all duration-300 ${isScrolled ? 'text-orange-500' : 'text-white'}`}>
+            {candidate.name}
+          </h1>
+          
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex flex-wrap justify-center gap-1 md:gap-2">
             {['about', 'qualifications', 'leadership', 'experience', 'mission', 'endorsements', 'gallery'].map((tab) => (
               <button
                 key={tab}
-                className={`px-2 py-1 md:px-4 md:py-2 text-xs md:text-sm rounded-full font-medium capitalize ${activeTab === tab ? 'bg-orange-500 text-white' : 'text-gray-600 hover:text-orange-500'}`}
+                className={`px-2 py-1 md:px-4 md:py-2 text-xs md:text-sm rounded-full font-medium capitalize transition-all duration-300 ${activeTab === tab 
+                  ? 'bg-orange-500 text-white' 
+                  : isScrolled ? 'text-gray-600 hover:text-orange-500' : 'text-white hover:text-orange-300'}`}
                 onClick={() => setActiveTab(tab)}
               >
                 {tab}
               </button>
             ))}
           </nav>
+          
+          {/* Mobile Menu Button */}
+          <button 
+            className={`md:hidden ${isScrolled ? 'text-gray-800' : 'text-white'}`}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+          </button>
         </div>
+        
+        {/* Mobile Navigation */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-white shadow-lg">
+            <div className="container mx-auto px-4 py-3 flex flex-col space-y-2">
+              {['about', 'qualifications', 'leadership', 'experience', 'mission', 'endorsements', 'gallery'].map((tab) => (
+                <button
+                  key={tab}
+                  className={`px-4 py-2 text-sm rounded-full font-medium capitalize ${activeTab === tab 
+                    ? 'bg-orange-500 text-white' 
+                    : 'text-gray-600 hover:text-orange-500'}`}
+                  onClick={() => {
+                    setActiveTab(tab);
+                    setIsMenuOpen(false);
+                  }}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-r from-orange-50 to-white py-12 md:py-20">
-        <div className="container mx-auto px-4 flex flex-col md:flex-row items-center">
-          <div className="md:w-1/2 mb-8 md:mb-0">
-            <div className="bg-white p-6 rounded-lg shadow-lg">
+      <section className="relative bg-gradient-to-br from-orange-500 to-orange-700 pt-24 pb-16 md:pt-32 md:pb-24">
+        <div className="absolute inset-0 bg-black opacity-20"></div>
+        <div className="container mx-auto px-4 flex flex-col md:flex-row items-center relative z-10">
+          <div className="md:w-1/2 mb-8 md:mb-0 text-center md:text-left">
+            <div className="bg-white bg-opacity-95 p-6 rounded-lg shadow-lg">
               <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">
                 For <span className="text-orange-500">JOINT SECRETARY (MOS 2025)</span>
               </h2>
-              <p className="text-gray-600 text-lg mb-6">
-                {candidate.slogan}
+              <p className="text-gray-600 text-lg mb-6 italic">
+                "{candidate.slogan}"
               </p>
-              <div className="flex space-x-4">
-                {/* <button className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 md:px-6 md:py-3 rounded-full font-medium transition duration-300 text-sm md:text-base">
-                  Support Campaign
+              <div className="flex flex-wrap gap-3 justify-center md:justify-start">
+                <button 
+                  className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-full font-medium transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
+                  onClick={handleVotePledge}
+                >
+                  Pledge Your Vote
                 </button>
-                <button className="border-2 border-orange-500 text-orange-500 hover:bg-orange-50 px-4 py-2 md:px-6 md:py-3 rounded-full font-medium transition duration-300 text-sm md:text-base">
-                  Learn More
-                </button> */}
+                <button 
+                  className="bg-white border-2 border-orange-500 text-orange-500 hover:bg-orange-50 px-6 py-3 rounded-full font-medium transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
+                  onClick={handleShareSupport}
+                >
+                  Share Support
+                </button>
               </div>
             </div>
           </div>
           <div className="md:w-1/2 flex justify-center">
-            <div className="relative w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-orange-500 shadow-lg">
-              <img 
-                src="https://res.cloudinary.com/dvfa1ub9w/image/upload/v1756907411/WhatsApp_Image_2025-09-03_at_18.30.33_ob7mi2.jpg" 
+            <div className="relative w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden border-4 border-white shadow-2xl transform hover:scale-105 transition duration-500">
+              <img
+                src="https://res.cloudinary.com/dvfa1ub9w/image/upload/v1756911511/WhatsApp_Image_2025-09-03_at_18.53.22_fkdcp9.jpg"
                 alt={candidate.name}
                 className="w-full h-full object-cover"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-30"></div>
             </div>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 w-full flex justify-center py-2 bg-orange-500 text-white text-sm">
+        <div className="absolute bottom-0 left-0 w-full flex justify-center py-3 bg-orange-800 text-white text-sm font-medium">
           <p>🗳 MOS Elections 2025 - Voting Period: Sept 14th to Sept 21st, 2025</p>
         </div>
       </section>
 
       {/* Main Content */}
-      <main className="container mx-auto px-4 py-12">
+      <main className="container mx-auto px-4 py-12 md:py-16">
         {/* About Tab */}
         {activeTab === 'about' && (
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">About Dr. Santosh Dalankar</h2>
-            <div className="bg-white p-6 rounded-lg shadow-md">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">About Dr. Santosh Dalankar</h2>
+            <div className="bg-white p-6 rounded-lg shadow-md mb-8">
               <p className="text-gray-600 text-lg leading-relaxed mb-6">
                 {candidate.about}
               </p>
-              <p className="text-gray-600 text-lg leading-relaxed">
-                As an Ophthalmologist, Dr. Santosh Devidas Dalankar possesses the expertise, vision and passion required to excel in this critical role. His unwavering commitment to the betterment of Akola and Vidarbha Ophthalmic Society makes him the ideal candidate for the post of Joint Secretary (MOS 2025).
-              </p>
+              
+              <div className="bg-orange-50 p-6 rounded-lg border-l-4 border-orange-500">
+                <h3 className="text-xl font-semibold text-orange-700 mb-4">Dear Esteemed MOS Members</h3>
+                <p className="text-gray-700 mb-4">
+                  I humbly request your valuable VOTE for Dr. Santosh Dalankar as JOINT SECRETARY-MOS 25. My passion for MOS's Missions & Vision drives me to seek this leading role.
+                </p>
+                
+                <div className="grid md:grid-cols-2 gap-6 mt-6">
+                  <div>
+                    <h4 className="text-lg font-semibold text-orange-600 mb-2">My Vision</h4>
+                    <ul className="list-disc pl-5 text-gray-700 space-y-1">
+                      <li>MOS membership Drive to highest record no. of members</li>
+                      <li>AIOS membership Drive for MOS members</li>
+                      <li>Professional development opportunities</li>
+                      <li>Community Awareness and outreach</li>
+                    </ul>
+                  </div>
+                  
+                  <div>
+                    <h4 className="text-lg font-semibold text-orange-600 mb-2">My Mission</h4>
+                    <ul className="list-disc pl-5 text-gray-700 space-y-1">
+                      <li>Empowerment to All members and District societies</li>
+                      <li>Facilitating Networking and Collaboration</li>
+                      <li>Addressing Concerns and Needs</li>
+                    </ul>
+                  </div>
+                </div>
+                
+                <div className="mt-6">
+                  <h4 className="text-lg font-semibold text-orange-600 mb-2">Why Vote For Me?</h4>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    {["Proven Track Record", "Commitment to Excellence", "Visionary Leadership", "Fresh Perspective"].map((item, idx) => (
+                      <div key={idx} className="bg-white p-3 rounded-lg shadow-sm text-center">
+                        <p className="text-sm font-medium text-gray-700">{item}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                
+                <p className="mt-6 text-gray-700 italic">
+                  I pledge to work selflessly, listen attentively and lead effectively. I respectfully ask for your VOTE.
+                </p>
+                <p className="mt-4 font-semibold text-orange-600">LET'S ADVANCE TOGETHER</p>
+              </div>
             </div>
-            
-            <div className="mt-12 bg-orange-50 p-8 rounded-lg text-center">
-              <h3 className="text-2xl font-semibold text-orange-600 mb-4">We respectfully appeal you to cast your Valuable vote in favour of</h3>
-              <p className="text-xl font-bold text-gray-800">{candidate.name}</p>
-              <p className="text-lg text-gray-700 mt-2">for</p>
-              <p className="text-xl font-bold text-orange-500 mt-2">JOINT SECRETARY (MOS 2025)</p>
+
+            <div className="bg-gradient-to-r from-orange-500 to-orange-600 p-8 rounded-lg text-center text-white shadow-lg">
+              <h3 className="text-2xl font-semibold mb-4">We respectfully appeal you to cast your Valuable vote in favour of</h3>
+              <p className="text-xl font-bold">{candidate.name}</p>
+              <p className="text-lg mt-2">for</p>
+              <p className="text-xl font-bold mt-2">JOINT SECRETARY (MOS 2025)</p>
             </div>
           </div>
         )}
 
         {/* Qualifications Tab */}
         {activeTab === 'qualifications' && (
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">Professional Qualifications</h2>
-            <div className="grid grid-cols-1 gap-6">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Professional Qualifications</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {candidate.qualifications.map((qualification, index) => (
-                <div key={index} className="bg-white p-6 rounded-lg shadow-md flex items-start">
-                  <div className="bg-orange-100 p-3 rounded-full mr-4">
+                <div key={index} className="bg-white p-6 rounded-lg shadow-md flex items-start transform transition duration-300 hover:shadow-lg hover:-translate-y-1">
+                  <div className="bg-orange-100 p-3 rounded-full mr-4 flex-shrink-0">
                     <span className="text-orange-500 text-xl font-bold">✓</span>
                   </div>
-                  <p className="text-gray-700 flex-1">{qualification}</p>
+                  <p className="text-gray-700 flex-1 whitespace-pre-line">{qualification}</p>
                 </div>
               ))}
             </div>
@@ -169,12 +304,12 @@ const ElectionCampaign = () => {
 
         {/* Leadership Tab */}
         {activeTab === 'leadership' && (
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">Professional Leadership</h2>
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Professional Leadership</h2>
             <div className="space-y-6">
               {candidate.leadership.map((item, index) => (
-                <div key={index} className="bg-white p-6 rounded-lg shadow-md flex items-start">
-                  <div className="bg-orange-100 p-3 rounded-full mr-4">
+                <div key={index} className="bg-white p-6 rounded-lg shadow-md flex items-start transform transition duration-300 hover:shadow-lg">
+                  <div className="bg-orange-100 p-3 rounded-full mr-4 flex-shrink-0">
                     <span className="text-orange-500 text-xl font-bold">{index + 1}</span>
                   </div>
                   <p className="text-gray-700 text-lg flex-1">{item}</p>
@@ -186,12 +321,12 @@ const ElectionCampaign = () => {
 
         {/* Experience Tab */}
         {activeTab === 'experience' && (
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">Professional Experience & Credentials</h2>
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Professional Experience & Credentials</h2>
             <div className="space-y-6">
               {candidate.experience.map((item, index) => (
-                <div key={index} className="bg-white p-6 rounded-lg shadow-md flex items-start">
-                  <div className="bg-orange-100 p-3 rounded-full mr-4">
+                <div key={index} className="bg-white p-6 rounded-lg shadow-md flex items-start transform transition duration-300 hover:shadow-lg">
+                  <div className="bg-orange-100 p-3 rounded-full mr-4 flex-shrink-0">
                     <span className="text-orange-500 text-xl font-bold">★</span>
                   </div>
                   <p className="text-gray-700 text-lg flex-1">{item}</p>
@@ -203,34 +338,30 @@ const ElectionCampaign = () => {
 
         {/* Mission Tab */}
         {activeTab === 'mission' && (
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">Vision for MOS 2025</h2>
-            <div className="space-y-6">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Vision for MOS 2025</h2>
+            <div className="grid md:grid-cols-2 gap-6 mb-12">
               {candidate.mission.map((item, index) => (
-                <div key={index} className="bg-white p-6 rounded-lg shadow-md flex items-start">
-                  <div className="bg-orange-100 p-3 rounded-full mr-4">
+                <div key={index} className="bg-white p-6 rounded-lg shadow-md flex items-start transform transition duration-300 hover:shadow-lg">
+                  <div className="bg-orange-100 p-3 rounded-full mr-4 flex-shrink-0">
                     <span className="text-orange-500 text-xl font-bold">{index + 1}</span>
                   </div>
                   <p className="text-gray-700 text-lg flex-1">{item}</p>
                 </div>
               ))}
             </div>
-            
-            <div className="mt-12 bg-white p-8 rounded-lg shadow-md text-center">
-              <h3 className="text-2xl font-semibold text-orange-500 mb-4">Vote For</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-orange-50 p-4 rounded-lg">
-                  <p className="text-lg font-medium">✅ Excellence</p>
-                </div>
-                <div className="bg-orange-50 p-4 rounded-lg">
-                  <p className="text-lg font-medium">✅ Commitment</p>
-                </div>
-                <div className="bg-orange-50 p-4 rounded-lg">
-                  <p className="text-lg font-medium">✅ Strong Leadership</p>
-                </div>
-                <div className="bg-orange-50 p-4 rounded-lg">
-                  <p className="text-lg font-medium">✅ Persistence</p>
-                </div>
+
+            <div className="bg-white p-8 rounded-lg shadow-md text-center">
+              <h3 className="text-2xl font-semibold text-orange-500 mb-6">Vote For</h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {["Excellence", "Commitment", "Strong Leadership", "Persistence"].map((quality, idx) => (
+                  <div key={idx} className="bg-orange-50 p-4 rounded-lg border border-orange-200 transform transition duration-300 hover:scale-105">
+                    <div className="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                      <span className="text-orange-500 text-xl">✅</span>
+                    </div>
+                    <p className="text-lg font-medium text-gray-800">{quality}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -239,23 +370,23 @@ const ElectionCampaign = () => {
         {/* Endorsements Tab */}
         {activeTab === 'endorsements' && (
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">Endorsements</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Endorsements</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
               {candidate.endorsements.map((endorsement, index) => (
-                <div key={index} className="bg-white p-6 rounded-lg shadow-md text-center">
+                <div key={index} className="bg-white p-6 rounded-lg shadow-md text-center transform transition duration-300 hover:shadow-lg">
                   <div className="text-4xl mb-4">{endorsement.logo}</div>
                   <h3 className="text-xl font-semibold text-gray-800">{endorsement.name}</h3>
                 </div>
               ))}
             </div>
-            
-            <div className="mt-12 bg-white p-8 rounded-lg shadow-md text-center">
+
+            <div className="bg-white p-8 rounded-lg shadow-md text-center mb-8">
               <h3 className="text-2xl font-semibold text-orange-500 mb-4">Supported by</h3>
               <p className="text-xl text-gray-800">Akola Academy of Ophthalmology</p>
               <p className="text-lg text-gray-600 mt-2">(LOC MOSCON GOA 25)</p>
             </div>
-            
-            <div className="mt-8 bg-orange-50 p-6 rounded-lg">
+
+            <div className="bg-orange-50 p-6 rounded-lg border-l-4 border-orange-500">
               <h3 className="text-xl font-semibold text-orange-600 mb-4 text-center">Contact Information</h3>
               <div className="space-y-3">
                 <p className="text-gray-700 flex items-center justify-center">
@@ -275,28 +406,35 @@ const ElectionCampaign = () => {
         {/* Gallery Tab */}
         {activeTab === 'gallery' && (
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">Campaign Gallery</h2>
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Campaign Gallery</h2>
             <p className="text-gray-600 text-center mb-8 max-w-2xl mx-auto">
               A visual journey of Dr. Santosh Dalankar's professional accomplishments and campaign events.
             </p>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
               {candidate.gallery.map((img, index) => (
-                <div 
-                  key={index} 
-                  className="rounded-lg overflow-hidden shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer"
+                <div
+                  key={index}
+                  className="rounded-lg overflow-hidden shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer group"
                   onClick={() => openModal(img)}
                 >
-                  <img 
-                    src={img} 
-                    alt={`Campaign event ${index + 1}`} 
-                    className="w-full h-56 object-cover" 
-                  />
+                  <div className="relative overflow-hidden">
+                    <img
+                      src={img}
+                      alt={`Campaign event ${index + 1}`}
+                      className="w-full h-56 object-cover transform group-hover:scale-110 transition duration-500"
+                    />
+                    <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition duration-300 flex items-center justify-center">
+                      <svg className="w-12 h-12 text-white opacity-0 group-hover:opacity-100 transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3-3H7" />
+                      </svg>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>
-            
-            <div className="mt-12 bg-orange-50 p-8 rounded-lg text-center">
+
+            <div className="mt-12 bg-orange-50 p-8 rounded-lg text-center border-l-4 border-orange-500">
               <h3 className="text-2xl font-semibold text-orange-600 mb-4">A Track Record of Excellence</h3>
               <p className="text-gray-700">
                 These images showcase Dr. Dalankar's dedication to ophthalmology and his active participation in the medical community.
@@ -308,16 +446,19 @@ const ElectionCampaign = () => {
 
       {/* Image Modal */}
       {selectedImage && (
-        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4" onClick={closeModal}>
+        <div 
+          className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-4"
+          onClick={closeModal}
+        >
           <div className="max-w-4xl max-h-full">
-            <img 
-              src={selectedImage} 
-              alt="Enlarged view" 
+            <img
+              src={selectedImage}
+              alt="Enlarged view"
               className="w-full h-auto max-h-screen object-contain"
             />
           </div>
-          <button 
-            className="absolute top-4 right-4 text-white text-3xl"
+          <button
+            className="absolute top-4 right-4 text-white text-3xl bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-70 transition duration-300"
             onClick={closeModal}
           >
             &times;
@@ -326,20 +467,29 @@ const ElectionCampaign = () => {
       )}
 
       {/* Call to Action */}
-      <section className="bg-orange-50 py-16">
+      <section className="bg-gradient-to-r from-orange-500 to-orange-600 py-16">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold text-gray-800 mb-6">Support Dr. Santosh Dalankar</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto mb-8">
+          <h2 className="text-3xl font-bold text-white mb-6">Support Dr. Santosh Dalankar</h2>
+          <p className="text-orange-100 max-w-2xl mx-auto mb-8">
             Your support can make a difference in advancing ophthalmology and medical society leadership.
           </p>
           <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-            <button className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-full font-medium transition duration-300">
+            <button 
+              className="bg-white hover:bg-gray-100 text-orange-500 px-6 py-3 rounded-full font-medium transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
+              onClick={handleVotePledge}
+            >
               Pledge Your Vote
             </button>
-            <button className="bg-white border border-orange-500 text-orange-500 hover:bg-orange-50 px-6 py-3 rounded-full font-medium transition duration-300">
+            <button 
+              className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-orange-500 px-6 py-3 rounded-full font-medium transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
+              onClick={handleShareSupport}
+            >
               Share Support
             </button>
-            <button className="bg-gray-800 hover:bg-gray-900 text-white px-6 py-3 rounded-full font-medium transition duration-300">
+            <button 
+              className="bg-orange-800 hover:bg-orange-900 text-white px-6 py-3 rounded-full font-medium transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
+              onClick={handleContactTeam}
+            >
               Contact Team
             </button>
           </div>
@@ -368,7 +518,6 @@ const ElectionCampaign = () => {
           </div>
           <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
             <p>🗳 Voting Period: September 14th to September 21st, 2025</p>
-            <p className="mt-2">Paid for by the Committee to Elect Dr. Santosh Dalankar</p>
             <p className="mt-2">Akola Academy of Ophthalmology (LOC MOSCON GOA 25)</p>
           </div>
         </div>
