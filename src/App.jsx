@@ -76,7 +76,7 @@ IGMC, GMC Nagpur & SNC Chitrakoot`
       "Enhance member engagement and benefits"
     ],
     endorsements: [
-      { name: "Akola Academy of Ophthalmology", logo: "👁️" },
+      { name: "Akola Academy of Ophthalmology", logo: "👁️"},
       { name: "Vidarbha Ophthalmic Society", logo: "⚕️" },
       { name: "Maharashtra Ophthalmological Society", logo: "🩺" }
     ],
@@ -84,7 +84,17 @@ IGMC, GMC Nagpur & SNC Chitrakoot`
       "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1756908038/WhatsApp_Image_2025-09-03_at_18.48.06_rvh3el.jpg",
       "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1756908038/WhatsApp_Image_2025-09-03_at_18.37.14_1_vjklkg.jpg",
       "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1756908039/WhatsApp_Image_2025-09-03_at_18.37.13_tpwvju.jpg",
-      "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1756908038/WhatsApp_Image_2025-09-03_at_18.37.14_fuxfww.jpg"
+      "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1756908038/WhatsApp_Image_2025-09-03_at_18.37.14_fuxfww.jpg",
+      "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1757061401/WhatsApp_Image_2025-09-04_at_13.26.01_1_oxqzbt.jpg",
+      "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1757061402/WhatsApp_Image_2025-09-04_at_13.16.47_1_jvcy1o.jpg",
+      "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1757061402/WhatsApp_Image_2025-09-04_at_13.16.48_2_d5a1vs.jpg",
+      "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1757061402/WhatsApp_Image_2025-09-04_at_13.26.00_mqfw33.jpg",
+      "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1757061402/WhatsApp_Image_2025-09-04_at_13.22.10_xwuqnt.jpg",
+      "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1757061402/WhatsApp_Image_2025-09-04_at_13.16.47_oalwym.jpg",
+      "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1757061401/WhatsApp_Image_2025-09-04_at_13.16.48_eyyu8n.jpg",
+      "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1757061401/WhatsApp_Image_2025-09-04_at_13.26.01_c2u28h.jpg",
+      "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1757061400/WhatsApp_Image_2025-09-04_at_13.16.48_1_ll80iv.jpg",
+      "https://res.cloudinary.com/dvfa1ub9w/image/upload/v1757061400/WhatsApp_Image_2025-09-04_at_13.26.04_rr7jor.jpg"
     ],
     contact: {
       phone: "98501 57992",
@@ -184,6 +194,7 @@ IGMC, GMC Nagpur & SNC Chitrakoot`
             <div className="bg-white bg-opacity-95 p-6 rounded-lg shadow-lg">
               <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">
                 For <span className="text-orange-500">JOINT SECRETARY (MOS 2025)</span>
+                
               </h2>
               <p className="text-gray-600 text-lg mb-6 italic">
                 "{candidate.slogan}"
@@ -281,6 +292,8 @@ IGMC, GMC Nagpur & SNC Chitrakoot`
               <p className="text-xl font-bold">{candidate.name}</p>
               <p className="text-lg mt-2">for</p>
               <p className="text-xl font-bold mt-2">JOINT SECRETARY (MOS 2025)</p>
+              <p className="text-xl font-bold mt-2">AKOLA ACADEMY OF OPHTHALMOLOGY 
+LOC MOSCON GOA 25</p>
             </div>
           </div>
         )}
