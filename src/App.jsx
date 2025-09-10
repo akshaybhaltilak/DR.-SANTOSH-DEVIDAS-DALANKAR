@@ -22,52 +22,42 @@ const ElectionCampaign = () => {
     about: "Dr. Santosh Dalankar has been a valuable asset to our Akola society, consistently demonstrating exceptional leadership, dedication and commitment to our shared goals. His tireless efforts have significantly contributed to the growth and development of Akola as well as Vidarbha Ophthalmic Society.",
     qualifications: [
       // Main degrees
-      "MBBS IGMC Nagpur",
-      "MS Ophthalmology GMC Nagpur",
-      "FLVPEI Paed. Ophth Hyderabad",
+      <span><b>MBBS IGMC Nagpur</b></span>,
+      <span><b>MS Ophthalmology GMC Nagpur</b></span>,
+      <span><b>FLVPEI Paed. Ophth Hyderabad</b></span>,
 
       // Life Memberships
-      `LIFE MEMBER OF
-MOS, VOS, AIOS, DOS, MPSOS, AAO & IMA`,
+      <span><b>LIFE MEMBER OF</b><br/>MOS, VOS, AIOS, DOS, MPSOS, AAO & IMA</span>,
 
       // Consultant roles
-      `CONSULTANT
-Cataract & Refractive SNC Chitrakoot
-Mahatme Eye Hospital Nagpur
-Dalankar Netralaya Akola`,
+      <span><b>CONSULTANT</b><br/>Cataract & Refractive SNC Chitrakoot<br/>Mahatme Eye Hospital Nagpur<br/>Dalankar Netralaya Akola</span>,
 
       // Fellowships
-      `FELLOWSHIPS
-Paed. Ophth LVPEI Hyderabad
-Phaco Surgery Mahatme Eye Hospital Nagpur
-Medical Retina Shroff Eye Hospital New Delhi`,
+      <span><b>FELLOWSHIPS</b><br/>Paed. Ophth LVPEI Hyderabad<br/>Phaco Surgery Mahatme Eye Hospital Nagpur<br/>Medical Retina Shroff Eye Hospital New Delhi</span>,
 
       // NGO work
-      `Worked with NGO’s
-ORBIS International
-NAB, Sadguru Sevasangh Trust, SEVA Foundation`,
+      <span><b>Worked with NGO’s</b><br/>ORBIS International<br/>NAB, Sadguru Sevasangh Trust, SEVA Foundation</span>,
 
       // Alumni
-      `ALUMNI to
-IGMC, GMC Nagpur & SNC Chitrakoot`
+      <span><b>ALUMNI to</b><br/>IGMC, GMC Nagpur & SNC Chitrakoot</span>
     ],
     leadership: [
-      "TREASURER: Vidarbha Ophthalmic Society 25–26",
-      "ZONAL MEMBER: Maharashtra Ophthalmological Society 23–24",
-      "EXECUTIVE MEMBER: Vidarbha Ophthalmic Society 21–22",
-      "PAST PRESIDENT: Akola Academy of Ophthalmology 19–21",
-      "ORGANISING CHAIRMAN: Annual Voscon JALSA 24",
-      "MEDICAL DIRECTOR: Dalankar Netralaya Akola Vidharbha Maharashtra"
+      <span><b>TREASURER:</b> Vidarbha Ophthalmic Society 25–26</span>,
+      <span><b>ZONAL MEMBER:</b> Maharashtra Ophthalmological Society 23–24</span>,
+      <span><b>EXECUTIVE MEMBER:</b> Vidarbha Ophthalmic Society 21–22</span>,
+      <span><b>PAST PRESIDENT:</b> Akola Academy of Ophthalmology 19–21</span>,
+      <span><b>ORGANISING CHAIRMAN:</b> Annual Voscon JALSA 24</span>,
+      <span><b>MEDICAL DIRECTOR:</b> Dalankar Netralaya Akola Vidharbha Maharashtra</span>
     ],
     experience: [
-      "Lecturer GMC Nagpur 2000-2002",
-      "Consultant Mahatme Eye Hospital Nagpur 2001-2003",
-      "HOD Cataract, Paediatric and Refractive SNC Chitrakoot 2003-2006",
-      "Medical Director Dalankar Netralaya Akola 2006-2025",
-      "Consultant: Cataract & Refractive SNC Chitrakoot, Mahatma Eye Hospital Nagpur, Dalankar Netralaya Akola",
-      "Fellowships: Paed. Ophth LVPEI Hyderabad, Phaco Surgery Mahatma Eye Hospital Nagpur, Medical Retina Shroff Eye Hospital New Delhi",
-      "Worked with NGOs: ORBIS International, NAB, Sadguru Sevasangh Trust, SEVA Foundation",
-      "Alumni to: IGMC, GMC Nagpur & SNC Chitrakoot"
+      <span><b>Lecturer</b> GMC Nagpur 2000-2002</span>,
+      <span><b>Consultant</b> Mahatme Eye Hospital Nagpur 2001-2003</span>,
+      <span><b>HOD Cataract, Paediatric and Refractive</b> SNC Chitrakoot 2003-2006</span>,
+      <span><b>Medical Director</b> Dalankar Netralaya Akola 2006-2025</span>,
+      <span><b>Consultant:</b> Cataract & Refractive SNC Chitrakoot, Mahatma Eye Hospital Nagpur, Dalankar Netralaya Akola</span>,
+      <span><b>Fellowships:</b> Paed. Ophth LVPEI Hyderabad, Phaco Surgery Mahatma Eye Hospital Nagpur, Medical Retina Shroff Eye Hospital New Delhi</span>,
+      <span><b>Worked with NGOs:</b> ORBIS International, NAB, Sadguru Sevasangh Trust, SEVA Foundation</span>,
+      <span><b>Alumni to:</b> IGMC, GMC Nagpur & SNC Chitrakoot</span>
     ],
     mission: [
       "Foster Collaboration & Unity within the society",
@@ -236,64 +226,78 @@ IGMC, GMC Nagpur & SNC Chitrakoot`
         {/* About Tab */}
         {activeTab === 'about' && (
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">About Dr. Santosh Dalankar</h2>
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">
+              About <b>Dr. Santosh Dalankar</b>
+            </h2>
             <div className="bg-white p-6 rounded-lg shadow-md mb-8">
               <p className="text-gray-600 text-lg leading-relaxed mb-6">
                 {candidate.about}
               </p>
-              
               <div className="bg-orange-50 p-6 rounded-lg border-l-4 border-orange-500">
-                <h3 className="text-xl font-semibold text-orange-700 mb-4">Dear Esteemed MOS Members</h3>
+                <h3 className="text-xl font-semibold text-orange-700 mb-4">
+                  <b>Dear Esteemed MOS Members</b>
+                </h3>
                 <p className="text-gray-700 mb-4">
-                  I humbly request your valuable VOTE for Dr. Santosh Dalankar as JOINT SECRETARY-MOS 25. My passion for MOS's Missions & Vision drives me to seek this leading role.
+                  I humbly request your valuable <b>VOTE</b> for <b>Dr. Santosh Dalankar</b> as <b>JOINT SECRETARY-MOS 25</b>. My passion for <b>MOS's Missions & Vision</b> drives me to seek this leading role.
                 </p>
-                
                 <div className="grid md:grid-cols-2 gap-6 mt-6">
                   <div>
-                    <h4 className="text-lg font-semibold text-orange-600 mb-2">My Vision</h4>
+                    <h4 className="text-lg font-semibold text-orange-600 mb-2">
+                      <b>My Vision</b>
+                    </h4>
                     <ul className="list-disc pl-5 text-gray-700 space-y-1">
-                      <li>MOS membership Drive to highest record no. of members</li>
-                      <li>AIOS membership Drive for MOS members</li>
-                      <li>Professional development opportunities</li>
-                      <li>Community Awareness and outreach</li>
+                      <li><b>MOS membership Drive</b> to highest record no. of members</li>
+                      <li><b>AIOS membership Drive</b> for MOS members</li>
+                      <li><b>Professional development opportunities</b></li>
+                      <li><b>Community Awareness and outreach</b></li>
                     </ul>
                   </div>
                   
                   <div>
-                    <h4 className="text-lg font-semibold text-orange-600 mb-2">My Mission</h4>
+                    <h4 className="text-lg font-semibold text-orange-600 mb-2">
+                      <b>My Mission</b>
+                    </h4>
                     <ul className="list-disc pl-5 text-gray-700 space-y-1">
-                      <li>Empowerment to All members and District societies</li>
-                      <li>Facilitating Networking and Collaboration</li>
-                      <li>Addressing Concerns and Needs</li>
+                      <li><b>Empowerment</b> to All members and District societies</li>
+                      <li><b>Facilitating Networking and Collaboration</b></li>
+                      <li><b>Addressing Concerns and Needs</b></li>
                     </ul>
                   </div>
                 </div>
-                
                 <div className="mt-6">
-                  <h4 className="text-lg font-semibold text-orange-600 mb-2">Why Vote For Me?</h4>
+                  <h4 className="text-lg font-semibold text-orange-600 mb-2">
+                    <b>Why Vote For Me?</b>
+                  </h4>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
-                    {["Proven Track Record", "Commitment to Excellence", "Visionary Leadership", "Fresh Perspective"].map((item, idx) => (
+                    {[
+                      <b key="track">Proven Track Record</b>,
+                      <b key="commitment">Commitment to Excellence</b>,
+                      <b key="leadership">Visionary Leadership</b>,
+                      <b key="fresh">Fresh Perspective</b>
+                    ].map((item, idx) => (
                       <div key={idx} className="bg-white p-3 rounded-lg shadow-sm text-center">
                         <p className="text-sm font-medium text-gray-700">{item}</p>
                       </div>
                     ))}
                   </div>
                 </div>
-                
                 <p className="mt-6 text-gray-700 italic">
-                  I pledge to work selflessly, listen attentively and lead effectively. I respectfully ask for your VOTE.
+                  I pledge to work selflessly, listen attentively and lead effectively. I respectfully ask for your <b>VOTE</b>.
                 </p>
-                <p className="mt-4 font-semibold text-orange-600">LET'S ADVANCE TOGETHER</p>
+                <p className="mt-4 font-semibold text-orange-600">
+                  <b>LET'S ADVANCE TOGETHER</b>
+                </p>
               </div>
             </div>
 
             <div className="bg-gradient-to-r from-orange-500 to-orange-600 p-8 rounded-lg text-center text-white shadow-lg">
-              <h3 className="text-2xl font-semibold mb-4">We respectfully appeal you to cast your Valuable vote in favour of</h3>
+              <h3 className="text-2xl font-semibold mb-4">
+                We respectfully appeal you to cast your <b>Valuable vote</b> in favour of
+              </h3>
               <p className="text-xl font-bold">{candidate.name}</p>
               <p className="text-lg mt-2">for</p>
-              <p className="text-xl font-bold mt-2">JOINT SECRETARY (MOS 2025)</p>
-              <p className="text-xl font-bold mt-2">AKOLA ACADEMY OF OPHTHALMOLOGY 
-LOC MOSCON GOA 25</p>
+              <p className="text-xl font-bold mt-2"><b>JOINT SECRETARY (MOS 2025)</b></p>
+              <p className="text-xl font-bold mt-2"><b>AKOLA ACADEMY OF OPHTHALMOLOGY</b></p>
             </div>
           </div>
         )}
@@ -525,7 +529,7 @@ LOC MOSCON GOA 25</p>
           </div>
           <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
             <p>🗳 Voting Period: September 14th to September 21st, 2025</p>
-            <p className="mt-2">Akola Academy of Ophthalmology (LOC MOSCON GOA 25)</p>
+            <p className="mt-2">Akola Academy of Ophthalmology</p>
           </div>
         </div>
       </footer>
